@@ -1,0 +1,119 @@
+import webbrowser
+
+html_code = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vyom Cyber Site</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: #00ffcc;
+  font-family: monospace;
+  overflow: hidden;
+}
+
+/* Header */
+#header {
+  text-align: center;
+  padding: 20px;
+  font-size: 28px;
+  border-bottom: 1px solid #00ffcc;
+}
+
+/* Encoding Text */
+#encodeBox {
+  text-align: center;
+  margin-top: 100px;
+}
+
+input {
+  padding: 10px;
+  width: 300px;
+  background: black;
+  border: 1px solid #00ffcc;
+  color: #00ffcc;
+  font-size: 16px;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  background: #00ffcc;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: white;
+  color: black;
+}
+
+/* Result */
+#result {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #00ff00;
+}
+
+/* Binary Background */
+.binary {
+  position: fixed;
+  color: rgba(0,255,0,0.1);
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="header">💻 Vyom Encoding System (UTF-8 Enabled)</div>
+
+<div id="encodeBox">
+  <input type="text" id="text" placeholder="Enter text here">
+  <br>
+  <button onclick="encode()">Encode</button>
+  <button onclick="decode()">Decode</button>
+  <div id="result"></div>
+</div>
+
+<script>
+// Binary background
+for (let i = 0; i < 100; i++) {
+  let bin = document.createElement("div");
+  bin.className = "binary";
+  bin.innerHTML = Math.random() > 0.5 ? "0" : "1";
+  bin.style.left = Math.random() * 100 + "vw";
+  bin.style.top = Math.random() * 100 + "vh";
+  document.body.appendChild(bin);
+}
+
+// UTF-8 Encode
+function encode() {
+  let text = document.getElementById("text").value;
+  let encoded = new TextEncoder().encode(text);
+  document.getElementById("result").innerText = "Encoded: " + encoded;
+}
+
+// UTF-8 Decode
+function decode() {
+  let text = document.getElementById("text").value.split(",");
+  let arr = new Uint8Array(text);
+  let decoded = new TextDecoder().decode(arr);
+  document.getElementById("result").innerText = "Decoded: " + decoded;
+}
+</script>
+
+</body>
+</html>
+"""
+
+# Save file with UTF-8 encoding
+with open("vyom_encoding_site.html", "w", encoding="utf-8") as f:
+    f.write(html_code)
+
+# Open in browser
+webbrowser.open("vyom_encoding_site.html")
